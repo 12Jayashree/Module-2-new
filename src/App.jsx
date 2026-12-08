@@ -80,6 +80,10 @@ function AppContent() {
     setCart((oldCart) => oldCart.filter((item) => item.id !== id));
   }
 
+  function clearCart() {
+    setCart([]);
+  }
+
   function clearFilters() {
     setSearch("");
     setCategory("all");
@@ -210,6 +214,7 @@ function AppContent() {
               cart={cart}
               changeQuantity={changeQuantity}
               removeItem={removeItem}
+              clearCart={clearCart}
             />
           }
         />
@@ -246,7 +251,7 @@ function ProductPage({ products, addToCart, loading }) {
   );
 }
 
-function CartPage({ cart, changeQuantity, removeItem }) {
+function CartPage({ cart, changeQuantity, removeItem, clearCart }) {
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -288,6 +293,12 @@ function CartPage({ cart, changeQuantity, removeItem }) {
       ))}
 
       <h2>Total: ${total.toFixed(2)}</h2>
+
+      <button onClick={clearCart}>
+        Clear Cart
+      </button>
+
+      <br />
       <Link to="/">Continue Shopping</Link>
     </div>
   );
