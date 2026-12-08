@@ -73,8 +73,9 @@ Fake Store API: https://fakestoreapi.com/products
 
 ## Screenshots
 
-<img width="1920" height="1080" alt="Screenshot 2026-12-08 203023" src="https://github.com/user-attachments/assets/89a73dfd-540a-446e-8dc4-1b3ba08cc95e" />
-<img width="1920" height="1080" alt="Screenshot 2026-12-08 202929" src="https://github.com/user-attachments/assets/70f26639-d188-47cb-bf2f-69a1f101b89d" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-08 202929" src="https://github.com/user-attachments/assets/2e120b3c-15b7-40f3-aeee-591e9f23a55f" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-08 203023" src="https://github.com/user-attachments/assets/9339af07-a3b5-4a33-b1aa-a5ed5307db21" />
+
 
 
 ## AI Usage Note
