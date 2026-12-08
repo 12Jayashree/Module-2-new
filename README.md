@@ -73,7 +73,9 @@ Fake Store API: https://fakestoreapi.com/products
 
 ## Screenshots
 
-Add your desktop and mobile screenshots here after capturing them.
+<img width="1920" height="1080" alt="Screenshot 2026-12-08 203023" src="https://github.com/user-attachments/assets/89a73dfd-540a-446e-8dc4-1b3ba08cc95e" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-08 202929" src="https://github.com/user-attachments/assets/70f26639-d188-47cb-bf2f-69a1f101b89d" />
+
 
 ## AI Usage Note
 
