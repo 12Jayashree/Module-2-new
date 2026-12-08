@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   BrowserRouter,
@@ -10,9 +11,15 @@ import "./App.css";
 
 function AppContent() {
   const [products, setProducts] = useState([]);
+
   const [cart, setCart] = useState(() => {
-    return JSON.parse(localStorage.getItem("cart")) || [];
+    try {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    } catch {
+      return [];
+    }
   });
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -73,14 +80,18 @@ function AppContent() {
     setCart((oldCart) => oldCart.filter((item) => item.id !== id));
   }
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCount = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
 
   const filteredProducts = products
     .filter((product) =>
       product.title.toLowerCase().includes(search.toLowerCase())
     )
     .filter(
-      (product) => category === "all" || product.category === category
+      (product) =>
+        category === "all" || product.category === category
     )
     .sort((a, b) => {
       if (sort === "low") return a.price - b.price;
@@ -118,14 +129,19 @@ function AppContent() {
                 onChange={(e) => setCategory(e.target.value)}
               >
                 <option value="all">All Categories</option>
-                {[...new Set(products.map((p) => p.category))].map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
+                {[...new Set(products.map((p) => p.category))].map(
+                  (cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  )
+                )}
               </select>
 
-              <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
                 <option value="">Sort Products</option>
                 <option value="low">Price: Low to High</option>
                 <option value="high">Price: High to Low</option>
@@ -134,14 +150,27 @@ function AppContent() {
               {loading && <h2>Loading products...</h2>}
               {error && <p>{error}</p>}
 
+              {!loading &&
+                !error &&
+                filteredProducts.length === 0 && (
+                  <h2>No products found!</h2>
+                )}
+
               <div className="products">
                 {filteredProducts.map((product) => (
                   <div className="product-card" key={product.id}>
-                    <img src={product.image} alt={product.title} />
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                    />
                     <h3>{product.title}</h3>
                     <p>${product.price}</p>
                     <p>⭐ {product.rating.rate}</p>
-                    <Link to={`/product/${product.id}`}>View Details</Link>
+
+                    <Link to={`/product/${product.id}`}>
+                      View Details
+                    </Link>
+
                     <button onClick={() => addToCart(product)}>
                       Add to Cart
                     </button>
@@ -174,7 +203,10 @@ function AppContent() {
           }
         />
 
-        <Route path="*" element={<h2>404 - Page Not Found</h2>} />
+        <Route
+          path="*"
+          element={<h2>404 - Page Not Found</h2>}
+        />
       </Routes>
     </>
   );
@@ -182,7 +214,10 @@ function AppContent() {
 
 function ProductPage({ products, addToCart, loading }) {
   const { id } = useParams();
-  const product = products.find((item) => item.id === Number(id));
+
+  const product = products.find(
+    (item) => item.id === Number(id)
+  );
 
   if (loading) return <h2>Loading product...</h2>;
   if (!product) return <h2>Product not found</h2>;
@@ -195,7 +230,11 @@ function ProductPage({ products, addToCart, loading }) {
       <h3>${product.price}</h3>
       <p>Category: {product.category}</p>
       <p>Rating: ⭐ {product.rating.rate}</p>
-      <button onClick={() => addToCart(product)}>Add to Cart</button>
+
+      <button onClick={() => addToCart(product)}>
+        Add to Cart
+      </button>
+
       <br />
       <Link to="/">Continue Shopping</Link>
     </div>
@@ -226,10 +265,24 @@ function CartPage({ cart, changeQuantity, removeItem }) {
           <img src={item.image} alt={item.title} />
           <h3>{item.title}</h3>
           <p>${item.price}</p>
-          <button onClick={() => changeQuantity(item.id, -1)}>-</button>
+
+          <button
+            onClick={() => changeQuantity(item.id, -1)}
+          >
+            -
+          </button>
+
           <span>{item.quantity}</span>
-          <button onClick={() => changeQuantity(item.id, 1)}>+</button>
-          <button onClick={() => removeItem(item.id)}>Remove</button>
+
+          <button
+            onClick={() => changeQuantity(item.id, 1)}
+          >
+            +
+          </button>
+
+          <button onClick={() => removeItem(item.id)}>
+            Remove
+          </button>
         </div>
       ))}
 
