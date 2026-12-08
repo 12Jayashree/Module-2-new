@@ -61,7 +61,7 @@ function AppContent() {
       return [...oldCart, { ...product, quantity: 1 }];
     });
 
-    alert("Product added to cart!");
+    alert("Product added to cart successfully!");
   }
 
   function changeQuantity(id, amount) {
@@ -159,10 +159,7 @@ function AppContent() {
               <div className="products">
                 {filteredProducts.map((product) => (
                   <div className="product-card" key={product.id}>
-                    <img
-                      src={product.image}
-                      alt={product.title}
-                    />
+                    <img src={product.image} alt={product.title} />
                     <h3>{product.title}</h3>
                     <p>${product.price}</p>
                     <p>⭐ {product.rating.rate}</p>
@@ -203,10 +200,7 @@ function AppContent() {
           }
         />
 
-        <Route
-          path="*"
-          element={<h2>404 - Page Not Found</h2>}
-        />
+        <Route path="*" element={<h2>404 - Page Not Found</h2>} />
       </Routes>
     </>
   );
@@ -266,17 +260,13 @@ function CartPage({ cart, changeQuantity, removeItem }) {
           <h3>{item.title}</h3>
           <p>${item.price}</p>
 
-          <button
-            onClick={() => changeQuantity(item.id, -1)}
-          >
+          <button onClick={() => changeQuantity(item.id, -1)}>
             -
           </button>
 
           <span>{item.quantity}</span>
 
-          <button
-            onClick={() => changeQuantity(item.id, 1)}
-          >
+          <button onClick={() => changeQuantity(item.id, 1)}>
             +
           </button>
 
