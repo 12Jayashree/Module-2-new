@@ -80,6 +80,12 @@ function AppContent() {
     setCart((oldCart) => oldCart.filter((item) => item.id !== id));
   }
 
+  function clearFilters() {
+    setSearch("");
+    setCategory("all");
+    setSort("");
+  }
+
   const cartCount = cart.reduce(
     (sum, item) => sum + item.quantity,
     0
@@ -147,6 +153,10 @@ function AppContent() {
                 <option value="high">Price: High to Low</option>
               </select>
 
+              <button onClick={clearFilters}>
+                Clear Filters
+              </button>
+
               {loading && <h2>Loading products...</h2>}
               {error && <p>{error}</p>}
 
@@ -208,10 +218,7 @@ function AppContent() {
 
 function ProductPage({ products, addToCart, loading }) {
   const { id } = useParams();
-
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
+  const product = products.find((item) => item.id === Number(id));
 
   if (loading) return <h2>Loading product...</h2>;
   if (!product) return <h2>Product not found</h2>;
