@@ -257,6 +257,11 @@ function CartPage({ cart, changeQuantity, removeItem, clearCart }) {
     0
   );
 
+  const totalItems = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
   if (cart.length === 0) {
     return (
       <div className="cart">
@@ -269,6 +274,8 @@ function CartPage({ cart, changeQuantity, removeItem, clearCart }) {
   return (
     <div className="cart">
       <h1>Shopping Cart</h1>
+
+      <p>Total Items: {totalItems}</p>
 
       {cart.map((item) => (
         <div className="cart-item" key={item.id}>
