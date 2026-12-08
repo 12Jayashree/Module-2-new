@@ -26,20 +26,31 @@ function AppContent() {
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("");
 
+  // Load products and allow retry
+  async function loadProducts() {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(
+        "https://fakestoreapi.com/products"
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to load products");
+      }
+
+      const data = await response.json();
+      setProducts(data);
+    } catch {
+      setError("Unable to load products. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
-    fetch("https://fakestoreapi.com/products")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to load products");
-        return res.json();
-      })
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError("Unable to load products. Please try again.");
-        setLoading(false);
-      });
+    loadProducts();
   }, []);
 
   useEffect(() => {
@@ -166,7 +177,15 @@ function AppContent() {
               </button>
 
               {loading && <h2>Loading products...</h2>}
-              {error && <p>{error}</p>}
+
+              {error && (
+                <div>
+                  <p>{error}</p>
+                  <button onClick={loadProducts}>
+                    Retry
+                  </button>
+                </div>
+              )}
 
               {!loading &&
                 !error &&
@@ -175,22 +194,24 @@ function AppContent() {
                 )}
 
               <div className="products">
-                {filteredProducts.map((product) => (
-                  <div className="product-card" key={product.id}>
-                    <img src={product.image} alt={product.title} />
-                    <h3>{product.title}</h3>
-                    <p>${product.price}</p>
-                    <p>⭐ {product.rating.rate}</p>
+                {!loading &&
+                  !error &&
+                  filteredProducts.map((product) => (
+                    <div className="product-card" key={product.id}>
+                      <img src={product.image} alt={product.title} />
+                      <h3>{product.title}</h3>
+                      <p>${product.price}</p>
+                      <p>⭐ {product.rating.rate}</p>
 
-                    <Link to={`/product/${product.id}`}>
-                      View Details
-                    </Link>
+                      <Link to={`/product/${product.id}`}>
+                        View Details
+                      </Link>
 
-                    <button onClick={() => addToCart(product)}>
-                      Add to Cart
-                    </button>
-                  </div>
-                ))}
+                      <button onClick={() => addToCart(product)}>
+                        Add to Cart
+                      </button>
+                    </div>
+                  ))}
               </div>
             </main>
           }
