@@ -123,6 +123,10 @@ function AppContent() {
               <h1>Welcome to My Store</h1>
               <p>Find your favourite products here!</p>
 
+              <p className="product-count">
+                Showing {filteredProducts.length} products
+              </p>
+
               <input
                 type="text"
                 placeholder="Search products..."
