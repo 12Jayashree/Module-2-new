@@ -281,7 +281,7 @@ function CartPage({ cart, changeQuantity, removeItem, clearCart }) {
         <div className="cart-item" key={item.id}>
           <img src={item.image} alt={item.title} />
           <h3>{item.title}</h3>
-          <p>${item.price}</p>
+          <p>Price: ${item.price.toFixed(2)}</p>
 
           <button onClick={() => changeQuantity(item.id, -1)}>
             -
@@ -292,6 +292,10 @@ function CartPage({ cart, changeQuantity, removeItem, clearCart }) {
           <button onClick={() => changeQuantity(item.id, 1)}>
             +
           </button>
+
+          <p>
+            Subtotal: ${(item.price * item.quantity).toFixed(2)}
+          </p>
 
           <button onClick={() => removeItem(item.id)}>
             Remove
