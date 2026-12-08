@@ -67,9 +67,6 @@ https://github.com/12Jayashree/Module-2-new
 
 5. Open the local URL displayed in the terminal.
 
-## API Used
-
-Fake Store API: https://fakestoreapi.com/products
 
 ## Screenshots
 
